@@ -1,0 +1,92 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-05-02",
+  "game": {
+    "name": "Space Engineers 2",
+    "stage": "Early Access",
+    "dataAsOf": "2026-05-02"
+  },
+  "mod": {
+    "name": "Nuclear Reprocessing",
+    "version": "0.1.0",
+    "baseGameDataVersion": "1.1.0"
+  },
+  "sources": [],
+  "notes": "Three refinery-product records. spent_fuel_rod is a byproduct of the REPLACED Reactor 7.5 m (see data/blocks/power/generation.json) — it is never player-crafted; the block's production.producesIds declares the source, and this record carries producedBy: 'Reactor 7.5 m' as a human-readable producer note (free-form string, not an enforced schema link since reactors aren't refineries in our type system). The Reprocessing Plant 5 m is the only consumer. Plutonium and depleted_uranium are reprocessing outputs with no current consumers — declarative-only forward hooks for a future RTG mod (plutonium-238 is the classical RTG fuel) and a future ballistic-armor / kinetic-penetrator mod (depleted uranium's real-world uses are tank armor and high-density kinetic rounds). Mass numbers are first-pass; volume is null because the base-game wiki doesn't publish volumes for components and we follow that convention.",
+  "resources": [
+    {
+      "id": "spent_fuel_rod",
+      "displayName": "Spent Fuel Rod",
+      "type": "refinery_product",
+      "mass_kg": 25,
+      "volume_liters": null,
+      "stackable": true,
+      "divisible": false,
+      "description": "Irradiated fuel removed from a Reactor 7.5 m after its fissile content drops below criticality. Still hazardous (the 'hot' part of nuclear waste in real engineering) and useless as primary fuel, but rich in fissile isotopes that can be separated and recovered by a Reprocessing Plant 5 m. Not player-craftable — emerges from the replaced Reactor 7.5 m as a byproduct of power generation.",
+      "gameStatus": "active",
+      "producedBy": "Reactor 7.5 m (byproduct of enriched_uranium consumption)",
+      "usedIn": ["Reprocessing Plant 5 m"],
+      "wiki": "https://github.com/sheplu/space-engineer-2-nuclear-reprocessing",
+      "dataGaps": [
+        "volume_liters",
+        "reactor-byproduct-rate-not-expressed-in-schema",
+        "radiation-hazard-not-modeled",
+        "wiki-not-yet-authored"
+      ]
+    },
+    {
+      "id": "plutonium",
+      "displayName": "Plutonium",
+      "type": "refinery_product",
+      "mass_kg": 20,
+      "volume_liters": null,
+      "stackable": true,
+      "divisible": false,
+      "description": "Fissile transuranic element recovered from spent fuel rod reprocessing. Primary real-world use is as fuel for radioisotope thermoelectric generators (RTGs) — the same technology that powers Voyager, Curiosity, and Cassini. Currently has no consumer in the workspace — declarative-only forward hook for a future RTG mod. Hazardous (alpha emitter) but stable enough to handle with appropriate shielding.",
+      "gameStatus": "active",
+      "recipes": [
+        {
+          "producedBy": "Reprocessing Plant 5 m",
+          "ingredients": [{ "id": "spent_fuel_rod", "qty": 4 }],
+          "producesQty": 1,
+          "craftingTimeSeconds": 60
+        }
+      ],
+      "usedIn": [],
+      "wiki": "https://github.com/sheplu/space-engineer-2-nuclear-reprocessing",
+      "dataGaps": [
+        "volume_liters",
+        "usedIn-empty-until-rtg-mod-ships",
+        "recipe-ratios-first-pass",
+        "wiki-not-yet-authored"
+      ]
+    },
+    {
+      "id": "depleted_uranium",
+      "displayName": "Depleted Uranium",
+      "type": "refinery_product",
+      "mass_kg": 30,
+      "volume_liters": null,
+      "stackable": true,
+      "divisible": false,
+      "description": "Uranium with its fissile U-235 content stripped out — roughly twice as dense as lead, weakly radioactive, and cheap. Real-world applications are all density-driven: tank armor, kinetic-energy penetrator rounds, radiation shielding, counterweights. Currently has no consumer in the workspace — declarative-only forward hook for a future ballistic-armor or kinetic-penetrator ammunition mod.",
+      "gameStatus": "active",
+      "recipes": [
+        {
+          "producedBy": "Reprocessing Plant 5 m",
+          "ingredients": [{ "id": "spent_fuel_rod", "qty": 2 }],
+          "producesQty": 1,
+          "craftingTimeSeconds": 30
+        }
+      ],
+      "usedIn": [],
+      "wiki": "https://github.com/sheplu/space-engineer-2-nuclear-reprocessing",
+      "dataGaps": [
+        "volume_liters",
+        "usedIn-empty-until-ballistic-armor-or-penetrator-mod-ships",
+        "recipe-ratios-first-pass",
+        "wiki-not-yet-authored"
+      ]
+    }
+  ]
+}

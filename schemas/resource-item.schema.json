@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/sheplu/space-engineer-2-nuclear-reprocessing/main/schemas/resource-item.schema.json",
+  "title": "SE2 Craftable Item Record",
+  "description": "Record shape for craftable non-block items. This mod ships refinery-product records (spent fuel rod, plutonium, depleted uranium). Other type enum values are kept for schema parity with the base-game shape.",
+  "type": "object",
+  "required": [
+    "id",
+    "displayName",
+    "type",
+    "mass_kg",
+    "volume_liters",
+    "stackable",
+    "divisible",
+    "description",
+    "gameStatus",
+    "wiki",
+    "dataGaps"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "displayName": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "refinery_product",
+        "simple_component",
+        "complex_component",
+        "high_tech_component",
+        "character_gear",
+        "ammunition",
+        "power_cell"
+      ]
+    },
+    "subcategory": {
+      "type": "string",
+      "enum": ["tool", "weapon", "consumable"]
+    },
+    "mass_kg": { "type": ["number", "null"], "minimum": 0 },
+    "volume_liters": { "type": ["number", "null"], "minimum": 0 },
+    "stackable": { "type": "boolean" },
+    "divisible": { "type": "boolean" },
+    "description": { "type": ["string", "null"] },
+    "gameStatus": {
+      "type": "string",
+      "enum": ["active", "disabled", "planned"]
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["producedBy", "ingredients", "producesQty", "craftingTimeSeconds"],
+        "properties": {
+          "producedBy": { "type": "string" },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "qty"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+                "qty": { "type": "number", "minimum": 0 }
+              }
+            }
+          },
+          "producesQty": { "type": ["number", "null"], "minimum": 0 },
+          "craftingTimeSeconds": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "usedIn": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "producedBy": {
+      "type": ["string", "null"],
+      "description": "Free-form producer note when the item isn't directly craftable in a standard recipe (e.g. spent_fuel_rod is a reactor byproduct, not an assembler output)."
+    },
+    "wiki": { "type": "string", "format": "uri" },
+    "dataGaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

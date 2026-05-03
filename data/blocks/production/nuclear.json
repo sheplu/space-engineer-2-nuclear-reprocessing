@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-05-02",
+  "game": {
+    "name": "Space Engineers 2",
+    "stage": "Early Access",
+    "dataAsOf": "2026-05-02"
+  },
+  "mod": {
+    "name": "Nuclear Reprocessing",
+    "version": "0.1.0",
+    "baseGameDataVersion": "1.1.0"
+  },
+  "sources": [],
+  "notes": "New block: the Reprocessing Plant 5 m. Consumes spent fuel rods and separates them into recovered plutonium and depleted uranium, per the two recipes declared on the respective items. Tech-gated behind the base-game Assembler 5 m and Reactor 7.5 m — a player who has the Reactor already has the unlock prerequisites for this. Build components pull heavily on base-game heavy-duty materials and radiation shielding; no cross-mod references in v0.1. Power draw is first-pass (~40 kW, roughly the cost of a Refinery 7.5 m) pending real calibration. Placement is unrestricted — real-world reprocessing plants are built wherever industrial siting allows, not on top of the reactor.",
+  "resources": [
+    {
+      "id": "reprocessing_plant_5_m",
+      "displayName": "Reprocessing Plant 5 m",
+      "type": "block",
+      "subcategory": "production",
+      "size_m": 5,
+      "mass_kg": 9800,
+      "health": 7800,
+      "pcu": 150,
+      "snapSize": 25,
+      "description": "Industrial separation plant that breaks down spent fuel rods into recoverable plutonium and depleted uranium. Internal shielding + remote-manipulator cells isolate the operator from the irradiated feedstock. Operates continuously while spent fuel rods are present in its input inventory; the two separation recipes run in parallel (plutonium pulls 4 rods over 60 s, depleted uranium pulls 2 rods over 30 s).",
+      "gameStatus": "active",
+      "buildComponents": [
+        { "id": "heavy_duty_plate", "qty": 25 },
+        { "id": "stainless_steel", "qty": 15 },
+        { "id": "radiation_shielding", "qty": 20 },
+        { "id": "pressure_pipe", "qty": 8 },
+        { "id": "motor", "qty": 4 },
+        { "id": "electronic_parts", "qty": 12 },
+        { "id": "wire", "qty": 10 }
+      ],
+      "power": {
+        "maxInput": 40000,
+        "unit": "W",
+        "unitAsPublished": "W"
+      },
+      "production": {
+        "producesIds": ["plutonium", "depleted_uranium"]
+      },
+      "inventory": {
+        "maxMass_kg": 6000
+      },
+      "unlock": "Kemik sector, 80% contract progress",
+      "wiki": "https://github.com/sheplu/space-engineer-2-nuclear-reprocessing",
+      "dataGaps": [
+        "power-calibration-first-pass",
+        "placement-siting-restrictions-not-modeled",
+        "residual-high-level-waste-not-modeled-in-v0-1",
+        "wiki-not-yet-authored"
+      ]
+    }
+  ]
+}

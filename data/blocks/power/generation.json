@@ -1,0 +1,65 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-05-02",
+  "game": {
+    "name": "Space Engineers 2",
+    "stage": "Early Access",
+    "dataAsOf": "2026-05-02"
+  },
+  "mod": {
+    "name": "Nuclear Reprocessing",
+    "version": "0.1.0",
+    "baseGameDataVersion": "1.1.0"
+  },
+  "sources": [
+    "https://spaceengineers2.wiki.gg/wiki/Reactor_7.5_m"
+  ],
+  "notes": "Reactor 7.5 m REPLACEMENT. Same id as base-game v1.1.0, every preserved field copied verbatim from base-game/data/blocks/power/generation.json (mass, health, pcu, snapSize, buildComponents, power, fuel, inventory, unlock, wiki, existing dataGaps). Two substantive additions: (1) `production.producesIds: [\"spent_fuel_rod\"]` — declares the reactor's new waste output; (2) the `replaces` marker — declares this record overrides base-game, names the source version it was authored against (staleness signal if base-game v1.2.0+ ships with changes the replacement hasn't picked up), and records the human-readable reason. The description is lightly extended to mention the byproduct, but the core vanilla phrasing is preserved. Downstream tools merging datasets must use `id` as the join key and let records with a `replaces` marker win over the source record they name.",
+  "resources": [
+    {
+      "id": "reactor_7_5_m",
+      "displayName": "Reactor 7.5 m",
+      "type": "block",
+      "subcategory": "power",
+      "powerRole": "generator",
+      "size_m": 7.5,
+      "mass_kg": 13998.92,
+      "health": 11199.14,
+      "pcu": 50,
+      "snapSize": 10,
+      "description": "Generates high amounts of power for grids by consuming fuel. Also produces spent fuel rods as a byproduct of fission — route these to a Reprocessing Plant 5 m to recover plutonium and depleted uranium, or store them in shielded containment.",
+      "gameStatus": "active",
+      "buildComponents": [
+        { "id": "silver_rod", "qty": 3 },
+        { "id": "radiation_shielding", "qty": 3 },
+        { "id": "reactor_core", "qty": 12 }
+      ],
+      "power": {
+        "maxOutput": 159999.84,
+        "unitAsPublished": "W"
+      },
+      "fuel": {
+        "consumesId": "enriched_uranium",
+        "rate": null
+      },
+      "production": {
+        "producesIds": ["spent_fuel_rod"]
+      },
+      "inventory": {
+        "maxMass_kg": 64000
+      },
+      "unlock": "Kemik sector, 80% contract progress",
+      "wiki": "https://spaceengineers2.wiki.gg/wiki/Reactor_7.5_m",
+      "replaces": {
+        "sourceMod": "base-game",
+        "sourceVersion": "1.1.0",
+        "reason": "Base-game Reactor 7.5 m does not model spent fuel as a byproduct. This replacement layers on production.producesIds: [\"spent_fuel_rod\"] so the reactor participates in the reprocessing chain without breaking ISO parity with the game in the base-game repo."
+      },
+      "dataGaps": [
+        "power.unitAsPublished (wiki says 'W' but this may be shorthand for a larger unit — scale vs Reactor 2.5 m suggests MW)",
+        "fuel.rate",
+        "spent-fuel-byproduct-rate-not-expressed-in-schema"
+      ]
+    }
+  ]
+}
