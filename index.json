@@ -1,0 +1,44 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-05-02",
+  "game": {
+    "name": "Space Engineers 2",
+    "stage": "Early Access",
+    "dataAsOf": "2026-05-02"
+  },
+  "mod": {
+    "name": "Nuclear Reprocessing",
+    "version": "0.1.0"
+  },
+  "notes": "Machine-readable index of every dataset in this mod. FIRST MOD TO USE BLOCK REPLACEMENT — the Reactor 7.5 m record ships with the same id as base-game and carries a `replaces` marker declaring the override; downstream tools should merge datasets on id and let the replacement win. The replacement preserves every base-game field (mass, health, pcu, buildComponents, power, fuel, inventory, unlock, wiki) and layers on `production.producesIds: [\"spent_fuel_rod\"]` — the only substantive change. Adds the Reprocessing Plant 5 m (new block, Assembler-era) that consumes spent fuel rods and produces plutonium + depleted uranium. Plutonium is a forward hook for a future RTG mod; depleted uranium is a forward hook for a future ballistic-armor or kinetic-penetrator ammo mod. Both ship with `usedIn: []` + a dataGaps note, matching the Forestry-fruits precedent for declarative-only forward hooks. NOTE: base-game v1.1.0 is ISO with the game and is NOT edited by this mod — the replacement convention exists precisely because the base-game repo must stay ISO.",
+  "totalEntries": 5,
+  "datasets": [
+    {
+      "id": "items",
+      "path": "data/items.json",
+      "category": "components",
+      "subcategory": "nuclear",
+      "description": "Three refinery products: spent_fuel_rod (reactor byproduct), plutonium (reprocessing output, forward hook to future RTG mod), depleted_uranium (reprocessing output, forward hook to future ballistic-armor / kinetic-penetrator mod).",
+      "version": "0.1.0",
+      "entryCount": 3
+    },
+    {
+      "id": "blocks-power-generation",
+      "path": "data/blocks/power/generation.json",
+      "category": "blocks",
+      "subcategory": "power/generation",
+      "description": "Reactor 7.5 m REPLACEMENT — same id as base-game, adds spent_fuel_rod byproduct. Carries `replaces` marker for downstream merge tooling.",
+      "version": "0.1.0",
+      "entryCount": 1
+    },
+    {
+      "id": "blocks-production-nuclear",
+      "path": "data/blocks/production/nuclear.json",
+      "category": "blocks",
+      "subcategory": "production/nuclear",
+      "description": "Reprocessing Plant 5 m — consumes spent_fuel_rod, produces plutonium + depleted_uranium.",
+      "version": "0.1.0",
+      "entryCount": 1
+    }
+  ]
+}
