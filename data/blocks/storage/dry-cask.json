@@ -1,0 +1,52 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-05-03",
+  "game": {
+    "name": "Space Engineers 2",
+    "stage": "Early Access",
+    "dataAsOf": "2026-05-03"
+  },
+  "mod": {
+    "name": "Nuclear Reprocessing",
+    "version": "0.2.0",
+    "baseGameDataVersion": "1.1.0"
+  },
+  "sources": [],
+  "notes": "New storage block: the Dry Cask Storage 5 m. Shielded container intended for spent_fuel_rod — the schema does not enforce per-item inventory restrictions (the game would), so the specialization is described here and in the record's description rather than declared structurally. First block in the workspace to consume depleted_uranium (secondary ultra-dense shielding layer) — this retires the `usedIn: []` forward-hook note on depleted_uranium. Mass (8000 kg) and health (6000) sit above a base-game 5 m hydrogen tank (1,535 kg / 1,228) because the cask is packed with lead + DU shielding; PCU 100 is between the H2 tank (60) and 7.5 m cargo container (80) as a specialized block. inventory.maxMass_kg is a deliberately conservative 20,000 kg — this is shielded containment, not bulk cargo.",
+  "resources": [
+    {
+      "id": "dry_cask_storage_5_m",
+      "displayName": "Dry Cask Storage 5 m",
+      "type": "block",
+      "subcategory": "storage",
+      "size_m": 5,
+      "mass_kg": 8000,
+      "health": 6000,
+      "pcu": 100,
+      "snapSize": 25,
+      "description": "Sealed, passively-cooled shielded container for long-term storage of spent fuel rods. A layered wall — stainless-steel liner, lead shielding, secondary depleted-uranium shielding, outer radiation-shielding seal — blocks the gamma and neutron flux that makes spent fuel hazardous to store in general-purpose cargo. Intended specifically for spent_fuel_rod output from a Reactor 7.5 m when a Reprocessing Plant 5 m is not yet available or not yet keeping up. Per-item inventory restrictions are not expressed in this schema, so in practice any cargo fits; treat that as a game-side concern.",
+      "gameStatus": "active",
+      "buildComponents": [
+        { "id": "heavy_duty_plate", "qty": 20 },
+        { "id": "lead_bar", "qty": 25 },
+        { "id": "depleted_uranium", "qty": 15 },
+        { "id": "radiation_shielding", "qty": 10 },
+        { "id": "stainless_steel", "qty": 8 },
+        { "id": "motor", "qty": 2 },
+        { "id": "electronic_parts", "qty": 4 },
+        { "id": "wire", "qty": 6 }
+      ],
+      "inventory": {
+        "maxMass_kg": 20000
+      },
+      "unlock": "Kemik sector, 80% contract progress",
+      "wiki": "https://github.com/sheplu/space-engineer-2-nuclear-reprocessing",
+      "dataGaps": [
+        "per-item-inventory-restriction-not-expressible-in-schema",
+        "passive-cooling-not-modeled",
+        "radiation-dose-attenuation-not-modeled",
+        "wiki-not-yet-authored"
+      ]
+    }
+  ]
+}
