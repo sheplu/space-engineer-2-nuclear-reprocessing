@@ -1,7 +1,7 @@
 {
   "name": "space-engineer-2-nuclear-reprocessing",
-  "version": "0.1.0",
-  "description": "Nuclear Reprocessing — a Space Engineers 2 mod dataset introducing nuclear waste and its reuse chain. Replaces the base-game Reactor 7.5 m (same id, `replaces` marker) so it now produces spent_fuel_rod as a byproduct. Adds a Reprocessing Plant 5 m that splits spent_fuel_rod into plutonium and depleted_uranium — both forward-hooks to future mods (RTG, ballistic armor / penetrator ammo). FIRST MOD IN THE WORKSPACE TO USE BLOCK REPLACEMENT — sets the convention for same-id overrides of base-game/sibling-mod records.",
+  "version": "0.2.0",
+  "description": "Nuclear Reprocessing — a Space Engineers 2 mod dataset introducing nuclear waste and its reuse chain. Replaces the base-game Reactor 7.5 m (same id, `replaces` marker) so it now produces spent_fuel_rod as a byproduct. Adds a Reprocessing Plant 5 m that splits spent_fuel_rod into plutonium and depleted_uranium — both forward-hooks to future mods (RTG, ballistic armor / penetrator ammo). FIRST MOD IN THE WORKSPACE TO USE BLOCK REPLACEMENT — sets the convention for same-id overrides of base-game/sibling-mod records. v0.2.0 adds the Dry Cask Storage 5 m — shielded storage for spent_fuel_rod and the first consumer of depleted_uranium in the workspace.",
   "private": true,
   "type": "module",
   "engines": {

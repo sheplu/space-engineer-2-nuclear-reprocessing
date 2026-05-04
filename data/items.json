@@ -1,14 +1,14 @@
 {
-  "version": "0.1.0",
-  "generatedAt": "2026-05-02",
+  "version": "0.2.0",
+  "generatedAt": "2026-05-03",
   "game": {
     "name": "Space Engineers 2",
     "stage": "Early Access",
-    "dataAsOf": "2026-05-02"
+    "dataAsOf": "2026-05-03"
   },
   "mod": {
     "name": "Nuclear Reprocessing",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "baseGameDataVersion": "1.1.0"
   },
   "sources": [],
@@ -69,7 +69,7 @@
       "volume_liters": null,
       "stackable": true,
       "divisible": false,
-      "description": "Uranium with its fissile U-235 content stripped out — roughly twice as dense as lead, weakly radioactive, and cheap. Real-world applications are all density-driven: tank armor, kinetic-energy penetrator rounds, radiation shielding, counterweights. Currently has no consumer in the workspace — declarative-only forward hook for a future ballistic-armor or kinetic-penetrator ammunition mod.",
+      "description": "Uranium with its fissile U-235 content stripped out — roughly twice as dense as lead, weakly radioactive, and cheap. Real-world applications are all density-driven: tank armor, kinetic-energy penetrator rounds, radiation shielding, counterweights. First in-workspace consumer (v0.2.0): the Dry Cask Storage 5 m uses depleted uranium as a secondary ultra-dense shielding layer. Further consumers (ballistic-armor plating, kinetic-penetrator ammunition) remain forward hooks.",
       "gameStatus": "active",
       "recipes": [
         {
@@ -79,11 +79,10 @@
           "craftingTimeSeconds": 30
         }
       ],
-      "usedIn": [],
+      "usedIn": ["Dry Cask Storage 5 m"],
       "wiki": "https://github.com/sheplu/space-engineer-2-nuclear-reprocessing",
       "dataGaps": [
         "volume_liters",
-        "usedIn-empty-until-ballistic-armor-or-penetrator-mod-ships",
         "recipe-ratios-first-pass",
         "wiki-not-yet-authored"
       ]

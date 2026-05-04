@@ -1,17 +1,17 @@
 {
-  "version": "0.1.0",
-  "generatedAt": "2026-05-02",
+  "version": "0.2.0",
+  "generatedAt": "2026-05-03",
   "game": {
     "name": "Space Engineers 2",
     "stage": "Early Access",
-    "dataAsOf": "2026-05-02"
+    "dataAsOf": "2026-05-03"
   },
   "mod": {
     "name": "Nuclear Reprocessing",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
-  "notes": "Machine-readable index of every dataset in this mod. FIRST MOD TO USE BLOCK REPLACEMENT — the Reactor 7.5 m record ships with the same id as base-game and carries a `replaces` marker declaring the override; downstream tools should merge datasets on id and let the replacement win. The replacement preserves every base-game field (mass, health, pcu, buildComponents, power, fuel, inventory, unlock, wiki) and layers on `production.producesIds: [\"spent_fuel_rod\"]` — the only substantive change. Adds the Reprocessing Plant 5 m (new block, Assembler-era) that consumes spent fuel rods and produces plutonium + depleted uranium. Plutonium is a forward hook for a future RTG mod; depleted uranium is a forward hook for a future ballistic-armor or kinetic-penetrator ammo mod. Both ship with `usedIn: []` + a dataGaps note, matching the Forestry-fruits precedent for declarative-only forward hooks. NOTE: base-game v1.1.0 is ISO with the game and is NOT edited by this mod — the replacement convention exists precisely because the base-game repo must stay ISO.",
-  "totalEntries": 5,
+  "notes": "Machine-readable index of every dataset in this mod. FIRST MOD TO USE BLOCK REPLACEMENT — the Reactor 7.5 m record ships with the same id as base-game and carries a `replaces` marker declaring the override; downstream tools should merge datasets on id and let the replacement win. The replacement preserves every base-game field (mass, health, pcu, buildComponents, power, fuel, inventory, unlock, wiki) and layers on `production.producesIds: [\"spent_fuel_rod\"]` — the only substantive change. Adds the Reprocessing Plant 5 m (new block, Assembler-era) that consumes spent fuel rods and produces plutonium + depleted uranium. Plutonium is a forward hook for a future RTG mod; depleted uranium is a forward hook for a future ballistic-armor or kinetic-penetrator ammo mod. Both ship with `usedIn: []` + a dataGaps note, matching the Forestry-fruits precedent for declarative-only forward hooks. NOTE: base-game v1.1.0 is ISO with the game and is NOT edited by this mod — the replacement convention exists precisely because the base-game repo must stay ISO. v0.2.0 adds the Dry Cask Storage 5 m under `data/blocks/storage/` — shielded containment for spent_fuel_rod, and the first block in the workspace to consume depleted_uranium (secondary shielding layer), retiring its `usedIn: []` forward-hook.",
+  "totalEntries": 6,
   "datasets": [
     {
       "id": "items",
@@ -37,6 +37,15 @@
       "category": "blocks",
       "subcategory": "production/nuclear",
       "description": "Reprocessing Plant 5 m — consumes spent_fuel_rod, produces plutonium + depleted_uranium.",
+      "version": "0.1.0",
+      "entryCount": 1
+    },
+    {
+      "id": "blocks-storage-dry-cask",
+      "path": "data/blocks/storage/dry-cask.json",
+      "category": "blocks",
+      "subcategory": "storage",
+      "description": "Dry Cask Storage 5 m — shielded container for spent_fuel_rod. First consumer of depleted_uranium in the workspace (secondary shielding layer).",
       "version": "0.1.0",
       "entryCount": 1
     }
